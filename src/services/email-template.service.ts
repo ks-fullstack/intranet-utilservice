@@ -12,7 +12,7 @@ class EmailTemplateService {
     const result: IServiceResponse = {
       count: resObj ? 1 : 0,
       data: resObj,
-      message: 1 + AppConstants.GetResponseMessage,
+      message: (resObj ? 1 : 0) + AppConstants.GetResponseMessage,
     };
     return result;
   }
