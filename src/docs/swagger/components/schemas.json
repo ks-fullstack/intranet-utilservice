@@ -1,0 +1,59 @@
+{
+  "EmailTemplatePayload": {
+    "type": "object",
+    "properties": {
+      "templateName": { "type": "string", "example": "WelcomeEmail" },
+      "emailType": { "type": "string", "example": "Verification", "enum": ["Verification", "Notification", "Welcome", "Alert", "PasswordReset", "Invitation", "Approval", "Reminder", "Report", "Newsletter", "Feedback", "Announcement", "Transactional", "Support", "Deactivation", "Custom"] },
+      "category": { "type": "string", "example": "Authentication", "enum": ["Authentication", "User", "HR", "IT", "Admin", "Finance", "Project", "Attendance", "Security", "Maintenance", "Marketing", "Announcement", "Support", "Training", "Custom"] },
+      "fromName": { "type": "string", "example": "John Doe" },
+      "cc": { "type": "array", "example": ["john@example.com"] },
+      "bcc": { "type": "array", "example": ["john@example.com"] },
+      "subject": { "type": "string", "example": "Welcome $TO_NAME$! Verify your Intranet account" },
+      "body": { "type": "string", "example": "Dear $TO_NAME$,<br><br> ..." },
+      "placeholders": { "type": "array", "example": ["$TO_NAME$", "$OTP$"] },
+      "priority": { "type": "string","default": "normal", "example": "high", "enum": ["high", "normal", "low"] },
+      "attachments": { "type": "array", "nullable": true, "example": [] }
+    }
+  },
+
+  "EmailTemplateView": {
+    "type": "object",
+    "properties": {
+      "_id": { "type": "string", "example": "nbchg979dtre987" },
+      "templateName": { "type": "string", "example": "WelcomeEmail" },
+      "emailType": { "type": "string", "example": "Verification", "enum": ["Verification", "Notification", "Welcome", "Alert", "PasswordReset", "Invitation", "Approval", "Reminder", "Report", "Newsletter", "Feedback", "Announcement", "Transactional", "Support", "Deactivation", "Custom"] },
+      "category": { "type": "string", "example": "Authentication", "enum": ["Authentication", "User", "HR", "IT", "Admin", "Finance", "Project", "Attendance", "Security", "Maintenance", "Marketing", "Announcement", "Support", "Training", "Custom"] },
+      "fromName": { "type": "string", "example": "John Doe" },
+      "cc": { "type": "array", "example": ["john@example.com"] },
+      "bcc": { "type": "array", "example": ["john@example.com"] },
+      "subject": { "type": "string", "example": "Welcome $TO_NAME$! Verify your Intranet account" },
+      "body": { "type": "string", "example": "Dear $TO_NAME$,<br><br> ..." },
+      "placeholders": { "type": "array", "example": ["$TO_NAME$", "$OTP$"] },
+      "attachments": { "type": "array", "nullable": true, "example": [] },
+      "priority": { "type": "string", "example": "high", "enum": ["high", "normal", "low"] },
+      "isActive": { "type": "boolean", "example": true },
+      "createdBy": {
+        "type": "object",
+        "nullable": true,
+        "properties": {
+          "_id": { "type": "string", "example": "nbchg979dtre987" },
+          "userId": { "type": "string", "example": "john.doe" },
+          "emailId": { "type": "string", "example": "john@example.com" },
+          "mobileNo": { "type": "string", "example": "1234567890" },
+          "role": { "type": "string", "example": "user" }
+        }
+      },
+      "updatedBy": {
+        "type": "object",
+        "nullable": true,
+        "properties": {
+          "_id": { "type": "string", "example": "nbchg979dtre987" },
+          "userId": { "type": "string", "example": "john.doe" },
+          "emailId": { "type": "string", "example": "john@example.com" },
+          "mobileNo": { "type": "string", "example": "1234567890" },
+          "role": { "type": "string", "example": "user" }
+        }
+      }
+    }
+  }
+}
