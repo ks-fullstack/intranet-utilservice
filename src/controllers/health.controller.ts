@@ -6,7 +6,6 @@ import responseHandler from "../utils/response.interceptor";
 const serviceName = APIConfig.config.serviceName;
 
 class HealthController {
-
   public checkHealth(req: Request, res: Response, next: NextFunction) {
     const healthcheck = {
       uptime: process.uptime(),
@@ -15,7 +14,7 @@ class HealthController {
     try {
       const result: IServiceResponse = {
         data: healthcheck,
-        message: "Intranet-PostService up and running",
+        message: `Intranet-${serviceName} up and running`,
       };
       responseHandler(res, result);
     } catch (err) {

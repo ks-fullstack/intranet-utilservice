@@ -1,6 +1,6 @@
 import { NextFunction, Response } from "express";
 import jwt from "jsonwebtoken";
-import { IAuthenticatedRequest, IBaseUser } from "../interface/common.interface";
+import { IAuthenticatedRequest, IBaseUser, IJWTVerifyToken } from "../interface/common.interface";
 import { getCookies } from "../utils/common-util";
 import CustomError from "../utils/custom.error";
 
@@ -10,12 +10,25 @@ const validateRequest = (req: IAuthenticatedRequest, res: Response, next: NextFu
   const accessToken = req.headers?.authorization || "";
   const refreshToken = getCookies(req).refreshToken || "";
 
-  if ((process.env.TEST_ENV === '1' && accessToken) || accessToken && refreshToken) {
+  if (accessToken) {
     const token = accessToken.split(" ")[1]; // Bearer <token>
+
     jwt.verify(token, jwtSecretKey, (err, decodeData) => {
       if (err) {
-        // Invalid token
-        throw new CustomError(403);
+        if ((err as Error).name === "TokenExpiredError" && refreshToken) {
+          const refreshTokenData = validateToken(refreshToken);
+          if (refreshTokenData.isValid) {
+            const userData: any = refreshTokenData.data;
+            req.user = userData.data as IBaseUser;
+            next();
+          } else {
+            // Invalid refresh token
+            throw new CustomError(498);
+          }
+        } else {
+          // Invalid access token
+          throw new CustomError(498, "Invalid access token");
+        }
       } else {
         const userData: any = decodeData;
         req.user = userData.data as IBaseUser;
@@ -26,6 +39,21 @@ const validateRequest = (req: IAuthenticatedRequest, res: Response, next: NextFu
     // Unauthorized request
     throw new CustomError(401);
   }
-}
+};
+
+const validateToken = (token: string): IJWTVerifyToken => {
+  const result: IJWTVerifyToken = {
+    isValid: false,
+    data: undefined,
+  };
+  try {
+    const decodeData: any = jwt.verify(token, jwtSecretKey);
+    result.isValid = true;
+    result.data = decodeData.data;
+    return result;
+  } catch (error) {
+    return result;
+  }
+};
 
 export { validateRequest };
