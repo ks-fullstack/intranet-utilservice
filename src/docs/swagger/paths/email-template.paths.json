@@ -1,0 +1,54 @@
+{
+  "/email-template/get/list": {
+    "get": {
+      "tags": ["Email Template"],
+      "summary": "Get all email templates",
+      "security": [{ "BearerAuth": [] }],
+      "responses": {
+        "200": {
+          "description": "List of email templates",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  { "$ref": "#/components/responses/SuccessResponse" },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "array",
+                        "items": { "$ref": "#/components/schemas/EmailTemplateView" }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "401": { "$ref": "#/components/responses/UnauthorizedErrorResponse" }
+      }
+    }
+  },
+
+  "/email-template/get/{id}": {
+    "get": {
+      "tags": ["Email Template"],
+      "summary": "Get email template by ID",
+      "security": [{ "BearerAuth": [] }],
+      "parameters": [
+        { "$ref": "#/components/parameters/IdPathParam" }
+      ],
+      "responses": {
+        "200": {
+          "description": "Email template details",
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/EmailTemplateView" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

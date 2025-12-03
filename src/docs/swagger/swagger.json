@@ -1,0 +1,19 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Intranet Util Service API",
+    "version": "1.0.0",
+    "description": "API documentation for the Intranet Util Service microservice."
+  },
+  "servers": [
+    { "url": "/utilservice/api" }
+  ],
+  "paths": {},
+  "components": {},
+  "security": [
+    { "BearerAuth": [] }
+  ],
+  "tags": [
+    { "name": "EmailTemplate", "description": "Email Template CRUD APIs" }
+  ]
+}
